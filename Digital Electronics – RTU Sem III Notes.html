@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Electronics – RTU Sem III Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f3;--card:#fff;--ink:#14262f;--mut:#566b73;--line:#cfdcd6;--g:#0e7c66;--a:#d98a00;--r:#c93a55;--b:#2358c9;--tint:#e3f1ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b20;--card:#16272e;--ink:#e4efec;--mut:#9bb2ab;--line:#2a4048;--g:#3cc9a8;--a:#f0b43c;--r:#ff7a90;--b:#7aa2ff;--tint:#1b3239}}
+:root[data-theme="dark"]{--bg:#0f1b20;--card:#16272e;--ink:#e4efec;--mut:#9bb2ab;--line:#2a4048;--g:#3cc9a8;--a:#f0b43c;--r:#ff7a90;--b:#7aa2ff;--tint:#1b3239}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:16px/1.65 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:48px 20px 28px;max-width:860px;margin:auto}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800}
+h1 span{color:var(--g)}
+header p{color:var(--mut);max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav a{white-space:nowrap;padding:6px 12px;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;background:var(--card)}
+nav a:hover,nav a:focus-visible{background:var(--g);color:#fff;outline:none}
+main{max-width:860px;margin:auto;padding:0 20px 60px}
+section{margin-top:44px}
+h2{font-size:1.9rem;display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--g);padding-bottom:8px}
+h2 b{background:var(--g);color:#fff;border-radius:6px;padding:2px 12px;font-size:1.3rem}
+h3{font-size:1.2rem;margin:26px 0 8px;color:var(--g)}
+.box{background:var(--card);border-left:5px solid var(--g);padding:12px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+.tip{border-color:var(--a)}.warn{border-color:var(--r)}
+.box strong:first-child{color:var(--g)}.tip strong:first-child{color:var(--a)}.warn strong:first-child{color:var(--r)}
+code,.eq{font-family:'JetBrains Mono',monospace;font-size:.88em}
+.eq{display:block;background:var(--tint);padding:8px 14px;border-radius:6px;margin:8px 0;overflow-x:auto}
+table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;margin:10px 0;background:var(--card)}
+th,td{border:1.5px solid var(--line);padding:6px 12px;text-align:center;white-space:nowrap}
+th{background:var(--tint);color:var(--g)}
+.fig{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}
+.fig figcaption{color:var(--mut);font-size:.88rem;margin-top:6px;text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.s{fill:none;stroke:var(--ink);stroke-width:2}.f{fill:var(--tint);stroke:var(--ink);stroke-width:2}
+.hl{fill:var(--a);fill-opacity:.3;stroke:var(--a);stroke-width:3}
+svg text{fill:var(--ink);font:600 13px Figtree,sans-serif}
+.mermaid{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;text-align:center}
+li{margin:3px 0}.p{background:var(--a);color:#1a1200;border-radius:4px;padding:1px 7px;font:700 .72rem Figtree,sans-serif;margin-left:8px;vertical-align:middle}
+</style></head><body>
+<header><h1>Digital <span>Electronics</span></h1>
+<p>RTU B.Tech CSE · Semester III · all 5 units, exam-ready definitions, truth tables and diagrams you can redraw in the exam.</p></header>
+<nav><a href="#u1">Unit 1</a><a href="#u2">Unit 2</a><a href="#u3">Unit 3</a><a href="#u4">Unit 4</a><a href="#u5">Unit 5</a><a href="#pyq">PYQ priority</a><a href="#rev">Revision</a></nav>
+<main>
+
+<section id="u1"><h2><b>1</b> Fundamentals</h2>
+<div class="box"><strong>Digital system</strong> – information is represented by discrete levels (0 and 1). Analog signals vary continuously; digital has better noise immunity.</div>
+<h3>Number systems and conversion</h3>
+<table><tr><th>System</th><th>Base</th><th>Digits</th></tr><tr><td>Binary</td><td>2</td><td>0, 1</td></tr><tr><td>Octal</td><td>8</td><td>0–7</td></tr><tr><td>Decimal</td><td>10</td><td>0–9</td></tr><tr><td>Hex</td><td>16</td><td>0–9, A–F</td></tr></table>
+<p><b>Decimal → binary:</b> divide by 2 repeatedly, read remainders bottom to top. <code>25 → 11001</code></p>
+<p><b>Binary → octal / hex:</b> group bits in 3s / 4s. <code>11010110 = (326)₈ = (D6)₁₆</code></p>
+<h3>Complements</h3>
+<div class="eq">1's complement = invert all bits<br>2's complement = 1's complement + 1<br>n-bit range: −2^(n−1) to +2^(n−1) − 1</div>
+<p><code>+13 = 00001101 → −13 = 11110011</code>. For A − B, add A + (2's complement of B) and <b>discard the final carry</b>.</p>
+<h3>Codes</h3>
+<table><tr><th>Code</th><th>Rule</th><th>Example</th></tr><tr><td>8421 BCD</td><td>each digit in 4 bits</td><td>59 → 0101 1001</td></tr><tr><td>Excess-3</td><td>BCD + 3</td><td>5 → 1000</td></tr><tr><td>Gray</td><td>one bit changes per step</td><td>1011 → 1110</td></tr></table>
+<div class="tip box"><strong>Yaad rakho:</strong> Binary → Gray: MSB same, then XOR of adjacent bits. Gray → Binary: previous binary bit XOR current Gray bit.</div>
+<h3>Decimal complements <span class="p">★ A</span></h3>
+<p><b>9’s complement</b> = subtract every digit from 9. <b>10’s complement</b> = 9’s + 1.</p>
+<div class="eq">41245 → 9’s: 58754 → 10’s: 58755<br>54321 − 41245 (10’s): 54321 + 58755 = 1|13076 → drop carry → <b>13076</b><br>9’s method: 54321 + 58754 = 1|13075 → add end-around carry → <b>13076</b></div>
+<h3>Solved PYQ-type numericals <span class="p">★ A</span></h3>
+<table><tr><th>Question</th><th>Answer</th></tr><tr><td>(BC)₁₆ to decimal</td><td>11×16 + 12 = 188</td></tr><tr><td>(1000011)₂ to decimal</td><td>64 + 2 + 1 = 67</td></tr><tr><td>Binary 10101101 to Gray</td><td>11111011</td></tr><tr><td>Excess-3 0100 1000 . 0111 1001</td><td>subtract 3 per digit: 1 5 . 4 6 = 15.46</td></tr><tr><td>127 in BCD / Excess-3</td><td>0001 0010 0111 / 0100 0101 1010</td></tr><tr><td>127 in Gray</td><td>binary 1111111 → 1000000</td></tr></table>
+<div class="box"><strong>Base-x equation:</strong> (23)ₓ + (12)ₓ = (101)ₓ → 2x+3 + x+2 = x²+1 → x² − 3x − 4 = 0 → <b>x = 4</b> (digit 3 is valid in base 4).</div>
+<div class="box"><strong>Reflective code</strong> – the second half of the code list is the mirror image of the first half (Gray is the reflected binary code). <strong>Self-complementing code</strong> – complementing every bit gives the 9’s complement of the digit (Excess-3).</div>
+<h3>Logic gates</h3>
+<figure class="fig"><svg viewBox="0 0 640 100" role="img" aria-label="Gate symbols">
+<defs><path id="and" d="M0 0h22a25 25 0 0 1 0 50h-22z"/><path id="or" d="M0 0q25 0 47 25q-22 25-47 25q12-25 0-50z"/></defs>
+<g transform="translate(20 8)"><use href="#and" class="f"/><path class="s" d="M-10 15h10M-10 35h10M47 25h12"/><text x="5" y="76">AND  AB</text></g>
+<g transform="translate(150 8)"><use href="#or" class="f"/><path class="s" d="M-10 15h12M-10 35h12M47 25h12"/><text x="5" y="76">OR  A+B</text></g>
+<g transform="translate(280 8)"><path class="f" d="M0 0v50l40-25z"/><circle class="f" cx="44" cy="25" r="4"/><path class="s" d="M-10 25h10M48 25h10"/><text x="0" y="76">NOT  A'</text></g>
+<g transform="translate(390 8)"><use href="#and" class="f"/><circle class="f" cx="51" cy="25" r="4"/><path class="s" d="M-10 15h10M-10 35h10M55 25h10"/><text x="0" y="76">NAND  (AB)'</text></g>
+<g transform="translate(520 8)"><use href="#or" class="f"/><path class="s" d="M-8 0q12 25 0 50M-10 15h12M-10 35h12M47 25h12"/><text x="0" y="76">XOR  A⊕B</text></g></svg></figure>
+<table><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table>
+<h3>Universal gates <span class="p">★ A</span></h3>
+<p>NAND and NOR are <b>universal</b> because every Boolean function can be built from NAND alone or NOR alone.</p>
+<table><tr><th>Gate</th><th>Using only NAND</th></tr><tr><td>NOT</td><td>A NAND A = A'</td></tr><tr><td>AND</td><td>(A NAND B) NAND (A NAND B) = AB</td></tr><tr><td>OR</td><td>(A NAND A) NAND (B NAND B) = A+B</td></tr></table>
+<h3>Boolean algebra</h3>
+<table><tr><th>Law</th><th>AND form</th><th>OR form</th></tr><tr><td>Identity</td><td>A·1 = A</td><td>A+0 = A</td></tr><tr><td>Null</td><td>A·0 = 0</td><td>A+1 = 1</td></tr><tr><td>Complement</td><td>A·A' = 0</td><td>A+A' = 1</td></tr><tr><td>Distributive</td><td>A(B+C) = AB+AC</td><td>A+BC = (A+B)(A+C)</td></tr><tr><td>Absorption</td><td>A(A+B) = A</td><td>A+AB = A</td></tr></table>
+<div class="eq">De Morgan: (A+B)' = A'·B'   and   (AB)' = A'+B'</div>
+<div class="warn box"><strong>Exam check:</strong> Boolean + means OR, so 1+1 = 1. Duality: swap + with · and 0 with 1.</div></section>
+
+<section id="u2"><h2><b>2</b> Minimization</h2>
+<div class="box"><strong>Minterm</strong> – AND term with every variable once; equals 1 for exactly one input. <strong>Maxterm</strong> – OR term with every variable once; equals 0 for exactly one input.</div>
+<div class="eq">Canonical SOP = Σm(rows where F=1)<br>Canonical POS = ΠM(rows where F=0)</div>
+<h3>K-map (3 variables)</h3>
+<p>Cells follow Gray order <code>00 01 11 10</code>. Group 1s in sizes 1, 2, 4, 8 (edges wrap). A variable that changes inside a group is eliminated.</p>
+<figure class="fig"><svg viewBox="0 0 430 160" role="img" aria-label="K-map for sum of minterms 1,3,5,7">
+<rect class="hl" x="140" y="58" width="140" height="88" rx="14"/>
+<path class="s" d="M70 58h280v88H70zM140 58v88M210 58v88M280 58v88M70 102h280"/>
+<text x="20" y="40">A \ BC</text><text x="97" y="46">00</text><text x="167" y="46">01</text><text x="237" y="46">11</text><text x="307" y="46">10</text>
+<text x="40" y="85">A=0</text><text x="40" y="129">A=1</text>
+<g text-anchor="middle"><text x="105" y="85">0</text><text x="175" y="85">1</text><text x="245" y="85">1</text><text x="315" y="85">0</text><text x="105" y="129">0</text><text x="175" y="129">1</text><text x="245" y="129">1</text><text x="315" y="129">0</text></g>
+<text x="372" y="108" style="font-size:18px">F = C</text></svg>
+<figcaption>F = Σm(1,3,5,7): one group of four, C stays 1, so F = C</figcaption></figure>
+<div class="tip box"><strong>Don't-care (X):</strong> treat as 1 only if it makes a bigger group, otherwise ignore it. For POS, group the 0s.</div>
+<h3>Prime implicants <span class="p">★ A</span></h3>
+<div class="box"><strong>Prime implicant (PI)</strong> – a product term (K-map group) that cannot be combined into a bigger group. <strong>Essential PI</strong> – a PI that is the only one covering some minterm, so it must be in the answer.</div>
+<div class="eq">Truth table rows 001, 011, 100, 111 are 1 → F = Σm(1,3,4,7) = A'B'C + A'BC + AB'C' + ABC</div>
+<p>4-variable K-map: rows and columns both in Gray order (<code>00 01 11 10</code>). The four corners form one group of 4, and opposite edges are adjacent.</p>
+<h3>Quine–McCluskey</h3>
+<ol><li>List minterms in binary, grouped by number of 1s.</li><li>Combine terms that differ in one bit, replacing that bit with a dash (<code>1001 + 1011 = 10-1</code>).</li><li>Repeat. Terms that cannot combine are prime implicants.</li><li>Pick essential prime implicants from the chart, then cover the rest.</li></ol></section>
+
+<section id="u3"><h2><b>3</b> Logic families</h2>
+<table><tr><th>Parameter</th><th>Meaning</th></tr><tr><td>Fan-out</td><td>gate inputs one output can drive</td></tr><tr><td>Propagation delay</td><td>input change to output change</td></tr><tr><td>Noise margin</td><td>noise tolerated without error</td></tr><tr><td>Speed-power product</td><td>delay × power (lower is better)</td></tr></table>
+<h3>TTL NAND</h3>
+<p>Stages: <b>multi-emitter input → phase splitter → totem-pole output</b>. Any input LOW gives HIGH output; all inputs HIGH gives LOW.</p>
+<h3>Open-collector and tri-state</h3>
+<p><b>Open-collector</b> needs an external pull-up resistor and allows wired logic. <b>Tri-state</b> outputs are 0, 1 or <b>Z</b> (high impedance), so many devices share one bus.</p>
+<table><tr><th>Enable</th><th>Data</th><th>Output</th></tr><tr><td>0</td><td>X</td><td>Z</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>
+<h3>CMOS inverter</h3>
+<figure class="fig"><svg viewBox="0 0 280 200" width="280" role="img" aria-label="CMOS inverter">
+<path class="s" d="M110 22v28M110 90v20M110 150v28M110 100h90M30 100h50M60 70v60M60 70h20M60 130h20"/>
+<rect class="f" x="80" y="50" width="60" height="40" rx="5"/><rect class="f" x="80" y="110" width="60" height="40" rx="5"/>
+<g text-anchor="middle"><text x="110" y="16">VDD</text><text x="110" y="75">PMOS</text><text x="110" y="135">NMOS</text><text x="110" y="196">GND</text></g>
+<text x="8" y="95">A</text><text x="205" y="95">Y</text></svg>
+<figcaption>A=0: PMOS on, Y=1. A=1: NMOS on, Y=0. Almost no static power.</figcaption></figure>
+<table><tr><th>Family</th><th>Remember</th></tr><tr><td>TTL</td><td>bipolar, 5 V, classic NAND</td></tr><tr><td>CMOS</td><td>very low static power, high noise immunity</td></tr><tr><td>ECL</td><td>fastest, but high power</td></tr><tr><td>RTL / DTL</td><td>resistor / diode input network + transistor</td></tr></table>
+<h3>TTL vs CMOS vs ECL <span class="p">★ A</span></h3>
+<table><tr><th></th><th>TTL</th><th>CMOS</th><th>ECL</th></tr><tr><td>Device</td><td>BJT</td><td>pMOS + nMOS</td><td>BJT differential pair</td></tr><tr><td>Power</td><td>moderate</td><td>low (static)</td><td>high</td></tr><tr><td>Speed</td><td>moderate to high</td><td>varies, can be very fast</td><td>very high</td></tr><tr><td>Input impedance</td><td>moderate</td><td>very high</td><td>lower than CMOS</td></tr></table>
+<p><b>Totem-pole output:</b> active pull-up and pull-down transistors switch faster than a passive resistor, but two totem-pole outputs must never be tied together.</p>
+<div class="tip box"><strong>TTL subfamilies:</strong> 74 (standard), 74L (low power), 74H (high speed), 74S (Schottky), 74LS (best balance), 74AS, 74ALS.</div></section>
+
+<section id="u4"><h2><b>4</b> Combinational circuits</h2>
+<div class="box"><strong>Combinational circuit</strong> – output depends only on present inputs; no memory.</div>
+<h3>Adders and subtractors</h3>
+<table><tr><th>Circuit</th><th>Outputs</th></tr><tr><td>Half adder</td><td>S = A⊕B, C = AB</td></tr><tr><td>Full adder</td><td>S = A⊕B⊕Cin, Cout = AB + ACin + BCin</td></tr><tr><td>Half subtractor</td><td>D = A⊕B, Borrow = A'B</td></tr><tr><td>Full subtractor</td><td>D = A⊕B⊕Bin, Bout = A'B + A'Bin + BBin</td></tr></table>
+<figure class="fig"><svg viewBox="0 0 540 150" role="img" aria-label="Full adder from two half adders">
+<path class="s" d="M20 35h50M20 65h50M160 35h60M190 65h40M190 65v60M20 125h170M160 65v40h240M320 35h180M320 65l30-10h50M460 65h50"/>
+<rect class="f" x="70" y="20" width="90" height="60" rx="6"/><rect class="f" x="230" y="20" width="90" height="60" rx="6"/><rect class="f" x="400" y="40" width="60" height="50" rx="6"/>
+<g text-anchor="middle"><text x="115" y="55">Half Adder 1</text><text x="275" y="55">Half Adder 2</text><text x="430" y="70">OR</text></g>
+<text x="2" y="39">A</text><text x="2" y="69">B</text><text x="2" y="129">Cin</text><text x="505" y="30">Sum</text><text x="505" y="82">Cout</text></svg>
+<figcaption>Full adder = 2 half adders + OR gate (the OR combines both carries)</figcaption></figure>
+<h3>BCD adder</h3>
+<pre class="mermaid">flowchart LR
+A["BCD A + BCD B + Cin"] --> B["4-bit binary adder"] --> C{"K = Cout + S3·S2 + S3·S1"}
+C -- "K = 0" --> D["Sum is valid BCD"]
+C -- "K = 1" --> E["Add 0110 to sum"] --> D</pre>
+<h3>BCD adder: 7 + 8 <span class="p">★ A</span></h3>
+<div class="eq">0111 + 1000 = 1111 (invalid BCD, K = S3(S2+S1) = 1)<br>1111 + 0110 = 1 0101 → BCD result 0001 0101 = 15</div>
+<h3>MUX and DEMUX</h3>
+<figure class="fig"><svg viewBox="0 0 300 190" width="300" role="img" aria-label="4 to 1 multiplexer">
+<path class="f" d="M80 10L170 40v100L80 170z"/>
+<path class="s" d="M40 45h40M40 75h40M40 105h40M40 135h40M170 90h80M110 175v-20M135 175v-25"/>
+<text x="10" y="49">I0</text><text x="10" y="79">I1</text><text x="10" y="109">I2</text><text x="10" y="139">I3</text>
+<text x="180" y="85">Y</text><text x="102" y="188">S1</text><text x="127" y="188">S0</text><text x="105" y="95">4:1</text></svg>
+<figcaption>2ⁿ inputs need n select lines. 1:4 DEMUX does the reverse: one input D goes to Y0–Y3.</figcaption></figure>
+<div class="eq">Y = I0·S1'S0' + I1·S1'S0 + I2·S1S0' + I3·S1S0</div>
+<table><tr><th>S1</th><th>S0</th><th>Y</th></tr><tr><td>0</td><td>0</td><td>I0</td></tr><tr><td>0</td><td>1</td><td>I1</td></tr><tr><td>1</td><td>0</td><td>I2</td></tr><tr><td>1</td><td>1</td><td>I3</td></tr></table>
+<h3>Implement a function with a MUX <span class="p">★ A</span></h3>
+<p>F(A,B,C) = Σm(1,2,6,7) with a 4:1 MUX. Take A, B as select lines, then read the data inputs from the truth table.</p>
+<table><tr><th>A B</th><th>00</th><th>01</th><th>10</th><th>11</th></tr><tr><td>Input</td><td>I0 = C</td><td>I1 = C'</td><td>I2 = 0</td><td>I3 = 1</td></tr></table>
+<p><b>128:1 MUX from 2:1 MUXes:</b> 64+32+16+8+4+2+1 = <b>127</b>. Select lines choose which input reaches the output.</p>
+<h3>Encoder, decoder, 7-segment</h3>
+<p><b>Decoder:</b> n-bit code activates one of 2ⁿ lines (2-to-4: Y0 = A'B', Y1 = A'B, Y2 = AB', Y3 = AB). <b>Encoder:</b> reverse; a <i>priority</i> encoder handles several active inputs. A BCD-to-7-segment decoder lights segments a–g for digits 0–9.</p>
+<table><tr><th>Digit</th><th>Segments ON</th></tr><tr><td>0</td><td>a b c d e f</td></tr><tr><td>1</td><td>b c</td></tr><tr><td>2</td><td>a b d e g</td></tr><tr><td>7</td><td>a b c</td></tr><tr><td>8</td><td>a b c d e f g</td></tr></table>
+<div class="tip box"><strong>Design steps:</strong> problem → truth table → Boolean equation → minimize (K-map) → draw circuit → verify.</div></section>
+
+<section id="u5"><h2><b>5</b> Sequential circuits</h2>
+<div class="box"><strong>Sequential circuit</strong> – output depends on present inputs <i>and</i> previous state, so it has memory (latches / flip-flops). A latch is level-sensitive; a flip-flop is edge-triggered.</div>
+<h3>Flip-flops</h3>
+<table><tr><th>Type</th><th>Behaviour</th><th>Next state Q⁺</th></tr><tr><td>SR</td><td>00 hold · 01 reset · 10 set · 11 invalid</td><td>S + R'Q</td></tr><tr><td>JK</td><td>00 hold · 01 reset · 10 set · 11 toggle</td><td>JQ' + K'Q</td></tr><tr><td>D</td><td>copies D at the clock edge</td><td>D</td></tr><tr><td>T</td><td>toggles when T = 1</td><td>T⊕Q</td></tr></table>
+<div class="warn box"><strong>Race-around:</strong> a level-triggered JK with J=K=1 toggles again and again while the clock is high. Fix it with an edge-triggered or master-slave design, or a narrow clock pulse.</div>
+<h3>Excitation table <span class="p">★ A</span></h3>
+<p>Which inputs are needed for a transition Q → Q⁺ (X = don’t-care). Used in counter design.</p>
+<table><tr><th>Q</th><th>Q⁺</th><th>S</th><th>R</th><th>J</th><th>K</th><th>D</th><th>T</th></tr><tr><td>0</td><td>0</td><td>0</td><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>X</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>X</td><td>0</td><td>X</td><td>0</td><td>1</td><td>0</td></tr></table>
+<p><b>Master-slave JK:</b> two latches on opposite clock phases. Master takes input while the clock is high, slave copies it when the clock is low, so Q cannot race. <b>Universal shift register:</b> shift left, shift right, parallel load and hold, chosen by mode inputs.</p>
+<h3>Counters</h3>
+<figure class="fig"><svg viewBox="0 0 560 120" role="img" aria-label="3-bit ripple counter">
+<path class="s" d="M10 60h50M150 45h60M290 45h60M430 45h60M150 45v0"/>
+<rect class="f" x="60" y="25" width="90" height="70" rx="6"/><rect class="f" x="210" y="25" width="90" height="70" rx="6"/><rect class="f" x="360" y="25" width="90" height="70" rx="6"/>
+<path class="s" d="M150 45h60M300 45h60M450 45h40"/>
+<g text-anchor="middle"><text x="105" y="65">FF0</text><text x="255" y="65">FF1</text><text x="405" y="65">FF2</text><text x="105" y="112">Q0 (LSB)</text><text x="255" y="112">Q1</text><text x="405" y="112">Q2 (MSB)</text></g>
+<text x="14" y="52">CLK</text></svg>
+<figcaption>Ripple (asynchronous): each flip-flop clocks the next. Synchronous: all share one clock.</figcaption></figure>
+<p>An n-bit counter has 2ⁿ states. 3-bit up: <code>000 → 001 → … → 111 → 000</code>. Synchronous counters are faster; ripple counters are simpler but delays add up.</p>
+<h3>State diagram (mod-3 counter, X = 1)</h3>
+<pre class="mermaid">stateDiagram-v2
+direction LR
+[*] --> S00
+S00 --> S01: X=1
+S01 --> S10: X=1
+S10 --> S00: X=1</pre>
+<h3>Sequential design steps</h3>
+<p>Spec → state diagram → state table → assign codes → choose flip-flop → excitation table → simplify equations → draw and verify.</p>
+<h3>Shift registers</h3>
+<pre class="mermaid">flowchart LR
+SI["Serial In"] --> F0["FF0"] --> F1["FF1"] --> F2["FF2"] --> F3["FF3"] --> SO["Serial Out"]</pre>
+<p><b>SISO, SIPO, PISO, PIPO</b> – serial/parallel input and output; all flip-flops share the clock.</p></section>
+
+<section id="pyq"><h2><b>?</b> PYQ priority</h2>
+<p>Based on the Part A questions visible in RTU Digital Electronics papers for <b>2025, 2024 and 2019</b>. Part B/C pages were not visible online, so treat this as strong guidance, not a guarantee.</p>
+<div class="box"><strong>Pattern (2024, 2025):</strong> 70 marks, 3 hours. Part A: 10 × 2 marks, all compulsory. Part B: any 5 of 7. Part C: any 3 of 5. Draw diagrams wherever needed.</div>
+<table><tr><th>Topic</th><th>2019</th><th>2024</th><th>2025</th><th>Unit</th></tr>
+<tr><td>De Morgan’s theorem</td><td></td><td>✓</td><td>✓ (prove)</td><td>1</td></tr>
+<tr><td>Gray code conversion</td><td>✓</td><td>✓</td><td>✓ (both ways)</td><td>1</td></tr>
+<tr><td>Binary codes, Excess-3, reflective</td><td>✓</td><td>✓</td><td>✓</td><td>1</td></tr>
+<tr><td>Base conversion, 9’s complement</td><td></td><td>✓</td><td>✓</td><td>1</td></tr>
+<tr><td>Universal gates</td><td>✓</td><td></td><td></td><td>1</td></tr>
+<tr><td>Don’t-care, prime / essential PI</td><td>✓</td><td>✓</td><td></td><td>2</td></tr>
+<tr><td>Logic family classification / comparison</td><td></td><td>✓</td><td>✓</td><td>3</td></tr>
+<tr><td>Half adder, MUX (128:1)</td><td>✓</td><td></td><td></td><td>4</td></tr>
+<tr><td>SR flip-flop, excitation table</td><td></td><td>✓</td><td>✓</td><td>5</td></tr>
+<tr><td>Race-around in JK</td><td>✓</td><td>✓</td><td></td><td>5</td></tr>
+<tr><td>Types of flip-flops, define FF</td><td></td><td>✓</td><td>✓</td><td>5</td></tr>
+<tr><td>Counters: types, sync vs async</td><td>✓</td><td></td><td>✓</td><td>5</td></tr>
+<tr><td>Universal shift register</td><td>✓</td><td></td><td></td><td>5</td></tr></table>
+<div class="tip box"><strong>Prepare first (A):</strong> conversions and codes, complements, De Morgan, flip-flops with race-around and excitation, counters, logic-family comparison. <strong>Long answers:</strong> K-map and Quine–McCluskey, TTL NAND, adders and subtractors, BCD adder, MUX/DEMUX, JK master-slave. <strong>Not in the RTU five units:</strong> ADC/DAC, ROM/RAM, op-amps, 555 timer.</div>
+<div class="warn box"><strong>Likely 10-mark questions:</strong> 4-variable K-map; TTL NAND with subfamilies; full adder and full subtractor; BCD adder with example; JK flip-flop with race-around and master-slave.</div></section>
+<section id="rev"><h2><b>★</b> Quick revision</h2>
+<table><tr><th>Topic</th><th>Key fact</th></tr><tr><td>2's complement</td><td>invert, add 1</td></tr><tr><td>De Morgan</td><td>(A+B)' = A'B' · (AB)' = A'+B'</td></tr><tr><td>Full adder</td><td>S = A⊕B⊕Cin · Cout = AB + ACin + BCin</td></tr><tr><td>BCD adder</td><td>if sum &gt; 9, add 0110</td></tr><tr><td>JK / D / T</td><td>JQ'+K'Q · D · T⊕Q</td></tr></table>
+<div class="tip box"><strong>7–10 mark answer:</strong> definition (1) → labelled diagram (2) → truth table / equation (2–3) → working (2) → applications or comparison (1–2).</div>
+<p style="color:var(--mut);font-size:.88rem">Check your subject code (3CS3-04) and syllabus with your college before the exam; schemes can change by admission year.</p></section>
+</main>
+<!--claude-mermaid-runtime-begin:3847-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+</body></html>
