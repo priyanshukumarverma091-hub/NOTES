@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Engineering – RTU Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3f8;--card:#fff;--ink:#1a1730;--mut:#5d5a75;--line:#d9d6ea;--g:#5b3fd4;--a:#d98a00;--r:#c93a55;--tint:#ebe8fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122a;--card:#1d1a3a;--ink:#ebe9fb;--mut:#a9a5cc;--line:#332f5c;--g:#9d8cff;--a:#f0b43c;--r:#ff7a90;--tint:#26224a}}
+:root[data-theme="dark"]{--bg:#14122a;--card:#1d1a3a;--ink:#ebe9fb;--mut:#a9a5cc;--line:#332f5c;--g:#9d8cff;--a:#f0b43c;--r:#ff7a90;--tint:#26224a}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:48px 20px 28px;max-width:860px;margin:auto}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800}h1 span{color:var(--g)}
+header p{color:var(--mut);max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav a{white-space:nowrap;padding:6px 12px;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;background:var(--card)}
+nav a:hover,nav a:focus-visible{background:var(--g);color:#fff;outline:none}
+main{max-width:860px;margin:auto;padding:0 20px 60px}
+section{margin-top:44px}
+h2{font-size:1.9rem;display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--g);padding-bottom:8px}
+h2 b{background:var(--g);color:#fff;border-radius:6px;padding:2px 12px;font-size:1.3rem}
+h3{font-size:1.2rem;margin:26px 0 8px;color:var(--g)}
+.box{background:var(--card);border-left:5px solid var(--g);padding:12px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+.tip{border-color:var(--a)}.warn{border-color:var(--r)}
+.box strong:first-child{color:var(--g)}.tip strong:first-child{color:var(--a)}.warn strong:first-child{color:var(--r)}
+code,.eq{font-family:'JetBrains Mono',monospace;font-size:.88em}
+.eq{display:block;background:var(--tint);padding:8px 14px;border-radius:6px;margin:8px 0;overflow-x:auto}
+table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;margin:10px 0;background:var(--card)}
+th,td{border:1.5px solid var(--line);padding:6px 12px;text-align:left}
+th{background:var(--tint);color:var(--g)}
+.mermaid{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;text-align:center;overflow-x:auto}
+.p{background:var(--a);color:#1a1200;border-radius:4px;padding:1px 7px;font:700 .72rem Figtree,sans-serif;margin-left:8px;vertical-align:middle}
+li{margin:3px 0}
+:root{--bg:#f6faff;--card:#fff;--ink:#17243f;--mut:#56627f;--line:#cfe0f5;--g:#2b50d8;--a:#ffe04a;--r:#ff4f81;--tint:#e8f0ff;--note:#fff6b0;--notei:#2a2400}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#172138;--ink:#e8eefc;--mut:#9fb0d4;--line:#26365a;--g:#8aa8ff;--a:#ffd84a;--r:#ff7aa2;--tint:#1d2a4a;--note:#4a420f;--notei:#fff3b0}}
+body{background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+main{border-left:2px solid var(--r);padding-left:22px}
+h2{border:0;display:inline-flex;padding:0 8px;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--a) 55%,transparent) 58%)}
+h2 b{background:var(--r);transform:rotate(-5deg);box-shadow:2px 2px 0 var(--ink)}
+h3{color:var(--ink);border-bottom:2px dashed var(--g);display:inline-block}
+.tip{background:var(--note);color:var(--notei);border:0;border-radius:3px;transform:rotate(-.4deg);box-shadow:3px 4px 0 rgba(0,0,0,.14)}
+.tip strong:first-child{color:var(--notei)}
+.story{background:var(--tint);border:2px dashed var(--g);border-radius:16px;padding:12px 18px;margin:16px 0}
+.story strong:first-child{color:var(--g)}
+.mn{display:inline-block;background:var(--r);color:#fff;font-weight:700;padding:4px 16px;border-radius:999px;transform:rotate(-1.2deg);margin:8px 0}
+</style></head><body>
+<header><h1>Software <span>Engineering</span></h1>
+<p>RTU B.Tech CSE · your handwritten Units 1–5 with RTU PYQ priorities. Padhte hue ek <b>chai tapri ka app</b> saath chalega: har unit mein usi ke example se concept yaad rahega.</p></header>
+<nav><a href="#u1">Unit 1</a><a href="#u2">Unit 2</a><a href="#u3">Unit 3</a><a href="#u4">Unit 4</a><a href="#u5">Unit 5</a><a href="#pyq">PYQ priority</a></nav>
+<main>
+
+<section id="u1"><h2><b>1</b> Introduction and SDLC models</h2>
+<div class="box"><strong>Software engineering</strong> – a systematic approach to the design, development, operation and maintenance of software, using well-defined scientific principles, methods and procedures. Outcome: efficient and reliable software.</div>
+<div class="tip box"><strong>Software = program + documentation + licensing.</strong> A program is just a set of instructions for one task; a software product is made for commercial use and is properly documented.</div>
+<div class="story"><strong>☕ Chai tapri app:</strong> Ramesh bhaiya chahte hain ki customers app se chai order karein. Ek ghante ka script sirf program hai. Jab usme users, payment, bill, manual aur licence aa jaye, wo <b>software product</b> ban jata hai.</div>
+<h3>Need for software engineering</h3>
+<p>Large software (easier to build a wall than a house), scalability, cost control, quality management, and the dynamic nature of software.</p>
+<h3>Objectives <span class="p">★ A</span></h3>
+<table><tr><th>Objective</th><th>Meaning</th></tr><tr><td>Maintainability</td><td>can evolve with changing requirements</td></tr><tr><td>Correctness</td><td>every requirement in the SRS is met</td></tr><tr><td>Reusability</td><td>modules can be reused in new products</td></tr><tr><td>Testability</td><td>test criteria can be set and checked</td></tr><tr><td>Reliability / Portability / Adaptability</td><td>works dependably; moves to another system; adjusts to changed constraints</td></tr></table>
+<h3>Kaun sa model kab? <span class="p">★ A</span></h3>
+<table><tr><th>Model</th><th>Desi analogy</th><th>Use when</th></tr><tr><td>Waterfall</td><td>pehle poora naksha, phir ghar</td><td>requirements fixed</td></tr><tr><td>Prototype</td><td>pehle sample chai pilao, phir recipe fix</td><td>customer ko khud nahi pata kya chahiye</td></tr><tr><td>Spiral</td><td>har round par risk check, jaise funding rounds</td><td>bada, risky project</td></tr><tr><td>Evolutionary</td><td>pehle ek dukaan, phir branches</td><td>modules alag kiye ja sakte hain</td></tr><tr><td>V-model</td><td>har banne wale step ke saamne uska test</td><td>testing ko planning se jodna ho</td></tr></table>
+<h3>Waterfall model</h3>
+<pre class="mermaid">flowchart LR
+A["Requirements"] --> B["Design"] --> C["Coding"] --> D["Testing"] --> E["Maintenance"]</pre>
+<p>Each phase finishes before the next starts. <b>Drawback:</b> no easy way back if something is found wrong in a later stage.</p>
+<h3>Prototype model</h3>
+<p>A working model is built from the known requirements and shown to the customer. In a <b>throw-away prototype</b> the model is discarded, and it is used for poorly understood requirements.</p>
+<h3>Spiral model <span class="p">★ A</span></h3>
+<div class="box"><strong>Boehm’s evolutionary model</strong> combining linear sequential steps with prototyping. Its key feature is <b>risk analysis</b>. The process starts at the centre and moves clockwise.</div>
+<table><tr><th>Four loops</th><th>Six task regions</th></tr><tr><td>Product concept (feasibility)<br>Product development<br>Product testing<br>Product maintenance</td><td>Customer communication, Planning, Risk analysis, Engineering, Construction and delivery, Customer evaluation</td></tr></table>
+<div class="mn">Cute Pandas Rarely Eat Chocolate Eagerly = Customer comm, Planning, Risk, Engineering, Construction, Evaluation</div>
+<p><b>Advantages:</b> risk analysis, realistic approach for large systems. <b>Disadvantages:</b> needs a risk expert, high cost, slow, hard to convince the customer that evolution will work.</p>
+<h3>Evolutionary (incremental) model</h3>
+<p>A simple working version is built first, then extended in increments. Good for large projects with separable modules; early delivery of a partial system. <b>Disadvantage:</b> hard to divide the problem into versions; cost and schedule are hard to estimate at the start.</p>
+<h3>V-model <span class="p">★ A</span></h3>
+<pre class="mermaid">flowchart TB
+R["Requirement gathering"] --> S["System analysis"] --> D["Software design"] --> M["Module design"] --> C["Coding"] --> U["Unit testing"] --> I["Integration testing"] --> Y["System testing"] --> A["Acceptance testing"]
+R -.verified by.-> A
+S -.-> Y
+D -.-> I
+M -.-> U</pre>
+<p>Left side = <b>verification</b>, right side = <b>validation</b>. Test plans are made at every stage, so each stage’s output is tested against that stage’s requirements.</p></section>
+
+<section id="u2"><h2><b>2</b> Project management and metrics</h2>
+<div class="story"><strong>☕ Chai app ka COCOMO:</strong> maan lo app 10 KLOC ka hai, team experienced hai, problem samjhi hui hai, yaani <b>organic</b>. Effort = 2.4 × 10^1.05 ≈ <b>27 PM</b>. Tdev = 2.5 × 27^0.38 ≈ <b>8.7 months</b>. Team size ≈ 27 ÷ 8.7 ≈ <b>3 log</b>.</div>
+<div class="mn">OSE: Organic = Obvious, Semi-detached = Some experience, Embedded = Extremely strict hardware</div>
+<h3>Scheduling tools</h3>
+<table><tr><th>Tool</th><th>What it shows</th></tr><tr><td>Gantt chart</td><td>start, end and duration of each task as bars; does not show inter-dependencies</td></tr><tr><td>PERT / CPM</td><td>task dependencies and the critical path</td></tr><tr><td>WBS</td><td>project broken into tasks down to fine detail (e.g. Compiler → Design, Code, Test, Documentation)</td></tr></table>
+<p><b>Terminal analysis</b> happens at the end of development and helps estimate future projects. <b>PSP (Personal Software Process)</b> is a private metric an individual measures to improve his own quality and productivity; <b>public metrics</b> measure team effort.</p>
+<h3>Software metrics</h3>
+<div class="box"><strong>Good metric:</strong> simple and precise, valid, objective, robust and consistent. Use metrics to analyse software quality, <b>not to judge people</b>.</div>
+<table><tr><th>Type</th><th>Examples</th></tr><tr><td>Size / productivity</td><td>text based, LOC, function point, token count</td></tr><tr><td>Design based</td><td>data structure, information flow, object-oriented design</td></tr><tr><td>Quality based</td><td>defects, maintainability, usability, reliability</td></tr></table>
+<h3>COCOMO model <span class="p">★ A</span></h3>
+<p>Boehm’s regression model based on LOC. Effort is in person-months (PM), development time in months. Three stages: Basic, Intermediate (15 cost drivers) and Detailed.</p>
+<div class="eq">Effort = a × (KLOC)^b  PM<br>Tdev = c × (Effort)^d  months</div>
+<table><tr><th>Type</th><th>a</th><th>b</th><th>c</th><th>d</th><th>Example</th></tr><tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td><td>small team, well understood</td></tr><tr><td>Semi-detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td><td>OS, DBMS</td></tr><tr><td>Embedded</td><td>3.6</td><td>1.20</td><td>2.5</td><td>0.32</td><td>ATM, air traffic control</td></tr></table>
+<div class="box"><strong>Solved: 400 KLOC.</strong> Organic: 2.4×400^1.05 ≈ 1295 PM, Tdev ≈ 38 months. Semi-detached: ≈ 2462 PM, ≈ 38.4 months. Embedded: ≈ 4772 PM, ≈ 37.6 months.</div></section>
+
+<section id="u3"><h2><b>3</b> Requirements and structured analysis</h2>
+<div class="box"><strong>Requirement analysis</strong> – clear and thorough understanding of the product to be built, with ambiguities and inconsistencies removed.</div>
+<div class="story"><strong>☕ Ramesh bhaiya bole:</strong> “app fast chahiye.” Ye <b>verifiable nahi</b> hai. SRS mein likho: “order confirm hone mein 2 seconds se kam.” Ab test ho sakta hai.</div>
+<h3>Requirements engineering process</h3>
+<pre class="mermaid">flowchart LR
+A["Gathering"] --> B["Analysis and negotiation"] --> C["Specification"] --> D["System modeling"] --> E["Validation"]</pre>
+<p>Gathering is hard because customers are unsure of scope, communication is difficult, and requirements keep changing (volatile). Use interviews and team meetings.</p>
+<h3>User vs system requirements, functional vs non-functional</h3>
+<table><tr><th></th><th>Meaning</th></tr><tr><td>User requirements</td><td>high-level, natural language plus diagrams; read by client managers and end users</td></tr><tr><td>System requirements</td><td>detailed description of what the system should do; read by engineers and developers</td></tr><tr><td>Functional</td><td>services the system provides and how it reacts to input</td></tr><tr><td>Non-functional</td><td>constraints: product (efficiency, dependability, security, usability), organizational (environmental, operational, development), external (regulatory, ethical, legislative)</td></tr></table>
+<h3>SRS characteristics <span class="p">★ A</span></h3>
+<div class="box"><strong>SRS</strong> – a document that completely and precisely describes <i>what</i> the software should do, not <i>how</i>. It is a contract between developer and customer.</div>
+<table><tr><th>Characteristic</th><th>Idea</th></tr><tr><td>Correct</td><td>every stated requirement is met by the software</td></tr><tr><td>Complete</td><td>all functional, performance, design and interface requirements, plus responses to valid and invalid input</td></tr><tr><td>Unambiguous</td><td>every requirement has only one interpretation</td></tr><tr><td>Consistent</td><td>no conflicts (format, logic, different terms for one object)</td></tr><tr><td>Modifiable, Verifiable</td><td>easy to change; "works fine" is not verifiable</td></tr><tr><td>Traceable</td><td>backward (source of each requirement) and forward (reference in later documents)</td></tr></table>
+<div class="mn">Chai Chahiye, Ubalti Complete, Mast Vahi Taste = Correct, Complete, Unambiguous, Consistent, Modifiable, Verifiable, Traceable</div>
+<h3>DFD <span class="p">★ A</span></h3>
+<p>Also called the bubble chart. Symbols: <b>circle</b> = process, <b>rectangle</b> = external entity (source or sink), <b>arrow</b> = data flow, <b>open box / parallel lines</b> = data store. DFD arrows show data flow, not order of events; decisions are not shown.</p>
+<pre class="mermaid">flowchart LR
+E["Employee (entity)"] -->|hours| P1(("Weekly pay"))
+F[("Employee file")] -->|pay rate| P1
+P1 -->|gross pay| P2(("Tax deduction"))
+P2 -->|net pay| P3(("Issue cheque"))
+P3 -->|cheque| E</pre>
+<h3>Data dictionary <span class="p">★ A</span></h3>
+<p>Organized list of all data elements with precise definitions: data about data. Entry format: name, alias, description, related data items, range of values, content description. Notation: <code>+</code> sequence, <code>[ | ]</code> selection, <code>{ }</code> repetition.</p>
+<div class="eq">Name = title + first_name + middle_name + last_name<br>title = [Mr. | Miss | Mrs. | Dr. | Prof.]</div>
+<h3>Finite state machine</h3>
+<p>Used to recognize patterns. A finite automaton has Q (states), Σ (input symbols), q0 (start), F (final states), δ (transition function).</p>
+<table><tr><th>DFA</th><th>NFA</th></tr><tr><td>one next state per input; no null move</td><td>any number of next states; null move allowed</td></tr><tr><td>δ : Q × Σ → Q</td><td>δ : Q × Σ → 2^Q</td></tr></table>
+<pre class="mermaid">stateDiagram-v2
+direction LR
+[*] --> q0
+q0 --> q0: 1
+q0 --> q1: 0
+q1 --> q0: 1
+q1 --> q2: 0
+q2 --> q2: 0,1
+q2 --> [*]</pre>
+<p>This DFA accepts strings containing <code>00</code>.</p>
+<h3>Structured analysis tools and risk analysis</h3>
+<p><b>Tools:</b> data dictionary, DFD, decision trees, decision tables, structured English, pseudocode.</p>
+<div class="box"><strong>Risk</strong> = probability of something going wrong + the negative consequence if it does.</div>
+<table><tr><th>Risk</th><th>Affects</th><th>Example</th></tr><tr><td>Project</td><td>schedule or resources</td><td>loss of experienced staff</td></tr><tr><td>Product</td><td>quality or performance</td><td>low performance</td></tr><tr><td>Business</td><td>the organization</td><td>competitor launches a new product</td></tr></table>
+<h3>Cohesion <span class="p">★ A</span></h3>
+<p>The internal "glue" of a module. Seven levels from worst to best:</p>
+<div class="mn">Chai Lo, Tamatar Pakoda Chutney Samosa Free = Coincidental, Logical, Temporal, Procedural, Communicational, Sequential, Functional</div>
+<table><tr><th>#</th><th>Level</th><th>Elements are related by</th></tr><tr><td>1</td><td>Coincidental (lowest)</td><td>nothing meaningful</td></tr><tr><td>2</td><td>Logical</td><td>logically similar functions</td></tr><tr><td>3</td><td>Temporal</td><td>being executed at the same time</td></tr><tr><td>4</td><td>Procedural</td><td>following a sequence of steps</td></tr><tr><td>5</td><td>Communicational</td><td>same input or output data</td></tr><tr><td>6</td><td>Sequential</td><td>output of one is input of the next</td></tr><tr><td>7</td><td>Functional (highest)</td><td>performing one single function</td></tr></table></section>
+
+<section id="u4"><h2><b>4</b> Software design</h2>
+<div class="box"><strong>Design</strong> decides <i>how</i> the SRS is realized. Output is the Software Design Document. It defines modules, control relationships, data structures, interfaces and algorithms.</div>
+<table><tr><th>Conceptual (high-level) design</th><th>Technical (detailed) design</th></tr><tr><td>tells the customer <i>what</i> the system will do</td><td>tells developers <i>how</i>: hardware, software, interfaces, network, I/O</td></tr></table>
+<div class="story"><strong>☕ Chai app ka design:</strong> menu, order aur payment alag <b>modules</b> hain (modularity). Payment module ka Paytm wala andar ka kaam chhupa hai (information hiding). Order module sirf <code>pay()</code> dekhta hai (abstraction).</div>
+<div class="mn">MAICA = Modularity, Abstraction, Information hiding, Concurrency, Aesthetics</div>
+<h3>Design concepts <span class="p">★ A</span></h3>
+<table><tr><th>Concept</th><th>Meaning</th></tr><tr><td>Modularity</td><td>software split into separately named, addressable modules; makes debugging easier</td></tr><tr><td>Abstraction</td><td>view a component by its external behaviour, ignoring internals</td></tr><tr><td>Information hiding</td><td>each module hides its internal details; modules talk through well-defined interfaces</td></tr><tr><td>Concurrency</td><td>independent processes can run at the same time</td></tr><tr><td>Aesthetics</td><td>simplicity, elegance and clarity</td></tr></table>
+<p><b>Effective modular system:</b> decomposability, composability, understandability, continuity (small change touches few modules) and protection (an error stays inside its module).</p>
+<h3>Top-down vs bottom-up</h3>
+<pre class="mermaid">flowchart TD
+M1 --> M2 & M3 & M4
+M2 --> M5 & M6
+M3 --> M7 & M8 & M9</pre>
+<table><tr><th></th><th>Top-down</th><th>Bottom-up</th></tr><tr><td>Start</td><td>major components, refined step by step</td><td>primitive components combined into larger ones</td></tr><tr><td>Good</td><td>focuses on specific requirements</td><td>economical; components reused</td></tr><tr><td>Bad</td><td>components hard to reuse; nothing testable until subordinates are coded</td><td>cannot show problem structure; may miss requirements</td></tr></table>
+<h3>Function-oriented vs object-oriented design <span class="p">★ A</span></h3>
+<table><tr><th>Function-oriented</th><th>Object-oriented</th></tr><tr><td>system seen as a transformation of input to output</td><td>real-world entities (employee, machine) are classes with attributes and operations</td></tr><tr><td>data often shared globally</td><td>state is distributed among objects; objects communicate by messages</td></tr></table>
+<p>OO concepts: encapsulation, inheritance, polymorphism.</p>
+<h3>Design notations</h3>
+<p>DFD, data dictionary, structure chart, pseudocode, structured English, structured flow chart. A <b>structure chart</b> shows the module hierarchy and interconnections, not procedural logic. A looping arrow means repeated calls; a diamond means a decision.</p>
+<h3>ER diagram <span class="p">★ A</span></h3>
+<div class="box"><strong>ERD</strong> – data model using entities (rectangles), attributes and relationships (diamonds). Degree: unary, binary, ternary. Cardinality: 1:1, 1:N, M:N.</div>
+<pre class="mermaid">erDiagram
+TEACHER ||--o{ STUDENT : teaches
+STUDENT ||--|| ROLL_NO : is_assigned</pre>
+<h3>Decision table</h3>
+<table><tr><th>Part</th><th>Contains</th></tr><tr><td>Condition stub</td><td>all conditions examined</td></tr><tr><td>Condition entries</td><td>conditions combined into rules</td></tr><tr><td>Action stub</td><td>actions to take</td></tr><tr><td>Action entries</td><td>which action goes with which rule</td></tr></table></section>
+
+<section id="u5"><h2><b>5</b> Object-oriented analysis and UML</h2>
+<div class="box"><strong>OOA</strong> – a discovery process where the team models the requirements as <b>objects</b> that combine data and process. Models: use cases, object models, user interface prototypes.</div>
+<p><b>Core activities:</b> find the objects, organize them in an object model, describe how they communicate, set their behaviour and internals.</p>
+<table><tr><th>Structured analysis</th><th>Object-oriented analysis</th></tr><tr><td>process and data are separate</td><td>process and data combined into one object</td></tr><tr><td>poor reusability, higher cost</td><td>code reuse, encapsulation, modularity, easy to scale</td></tr></table>
+<div class="story"><strong>☕ Chai app ke objects:</strong> Customer, Order, Chai. Order ke andar OrderLine hai: order delete hua to lines bhi gayi, ye <b>composition</b> (shaadi ka joda, saath jeeyo saath marho). Menu mein Chai hai: menu hata do to chai phir bhi exist karti hai, ye <b>aggregation</b> (dost, alag bhi reh sakte hain).</div>
+<h3>Data models</h3>
+<p><b>Conceptual</b> (what the system contains), <b>logical</b> (how, independent of DBMS), <b>physical</b> (how, in a specific DBMS). Techniques: E-R model and UML.</p>
+<h3>UML class diagram relationships <span class="p">★ A</span></h3>
+<pre class="mermaid">classDiagram
+Person <|-- Student : generalization
+Team o-- Player : aggregation
+Car *-- Engine : composition
+Order --> Customer : association
+Report ..> Printer : dependency
+Shape <|.. Circle : realization</pre>
+<h3>Behaviour diagrams</h3>
+<pre class="mermaid">sequenceDiagram
+User->>System: login()
+System->>Database: verify()
+Database-->>System: ok
+System-->>User: welcome</pre>
+<pre class="mermaid">stateDiagram-v2
+[*] --> Off
+Off --> On: push switch
+On --> Off: push switch</pre>
+<table><tr><th>Diagram</th><th>Shows</th></tr><tr><td>Activity</td><td>different activities in the system (action states, sub-activity states)</td></tr><tr><td>State chart</td><td>states of an object (initial state, sub-machine state) and transitions</td></tr><tr><td>Sequence</td><td>object lifetime and focus of control, in time order</td></tr><tr><td>Collaboration</td><td>path and sequence numbers between objects</td></tr></table></section>
+
+<section id="pyq"><h2><b>?</b> PYQ priority</h2>
+<p>From the visible Part A of RTU <b>3E1205 Software Engineering, Jan 2025</b> and the <b>2019</b> paper (3CS4-07). Part B and C pages were not visible online, so treat this as guidance, not a guarantee.</p>
+<div class="box"><strong>Pattern (2025):</strong> 70 marks, 3 hours. Part A: 10 × 2 marks (25 words each). Part B: any 5 of 7. Part C: any 3 of 5. Show schematic diagrams wherever needed.</div>
+<table><tr><th>Year</th><th>Part A questions</th><th>Unit</th></tr>
+<tr><td>2025</td><td>four attributes of good software · software quality assurance · software security · prime objective of SE · accuracy in data dictionaries · risk analysis · OOA vs OOD · process vs method · define SRS · SE paradigm</td><td>1, 3, 5</td></tr>
+<tr><td>2019</td><td>system engineering · key elements of SE · objectives of models · merits of models</td><td>1</td></tr></table>
+<div class="tip box"><strong>Prepare first:</strong> SRS and its characteristics, data dictionary, risk analysis, OOA vs OOD, SDLC models (waterfall, spiral, V, prototype), COCOMO numericals, DFD. <strong>Likely long answers:</strong> spiral model with diagram, DFD with example, COCOMO calculation, SRS, cohesion, UML class diagram.</div>
+<table><tr><th>Quick 2-mark answers</th><th></th></tr>
+<tr><td>Attributes of good software</td><td>maintainability, dependability, efficiency, acceptability (usability)</td></tr>
+<tr><td>Process vs method</td><td>process = framework of activities; method = technical how-to for a task</td></tr>
+<tr><td>SQA</td><td>planned activities that ensure software meets quality standards</td></tr>
+<tr><td>Not in your notes</td><td>software quality assurance, software security and SE paradigm: add them from your class notes</td></tr></table>
+<p style="color:var(--mut);font-size:.88rem">Reference lectures: NPTEL Software Engineering by Prof. Rajib Mall, IIT Kharagpur. Verify the syllabus and subject code (3CS4-07 / 3AID4-07) with your college.</p></section>
+</main>
+<!--claude-mermaid-runtime-begin:3847-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+</body></html>
